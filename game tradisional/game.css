@@ -1,0 +1,298 @@
+body {
+  font-family: 'Poppins', 'Trebuchet MS', sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+
+  background: linear-gradient(to bottom, #87ceeb 0%, #b3e0ff 60%, #e0e0e0 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+
+.ground {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 120px;
+  background: linear-gradient(to top, #7c5c36 0%, #bfa26a 60%, #a7d957 100%);
+  z-index: 0;
+  border-top: 6px solid #6e4e2e;
+  box-shadow: 0 -8px 32px #7c5c36aa;
+}
+
+.track {
+  position: relative;
+  width: 90%;
+  height: 350px;
+  margin: 120px auto 0 auto;
+  border: 3px solid #388e3c;
+  background: linear-gradient(180deg, #a7d957 0%, #388e3c 100%);
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px 0 rgba(56, 142, 60, 0.18);
+  transition: box-shadow 0.3s;
+  z-index: 2;
+}
+
+h1 {
+  margin: 10px 0;
+  color: #fff;
+  text-shadow: 2px 4px 16px #c9a885, 0 2px 8px #222;
+  letter-spacing: 2px;
+}
+
+.track {
+  position: relative;
+  width: 90%;
+  height: 350px;
+  margin: 20px auto;
+  border: 3px solid #3a8dde;
+  background: linear-gradient(90deg, #243b55 0%, #517fa4 100%);
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px 0 rgba(58, 141, 222, 0.18);
+  transition: box-shadow 0.3s;
+}
+
+.track:hover {
+  box-shadow: 0 12px 40px 0 #3a8dde99, 0 0 0 8px #fff2;
+}
+
+.finish-line {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    #fff 0px,
+    #fff 18px,
+    #ff7043 18px,
+    #ff7043 36px
+  );
+  box-shadow: 0 0 18px #ff7043, 0 0 8px #fff;
+  border-radius: 6px 0 0 6px;
+}
+
+.player {
+  position: absolute;
+  width: 60px;
+  height: 90px;
+  transition: left 0.2s cubic-bezier(.4,2,.6,1), transform 0.18s, box-shadow 0.18s;
+  z-index: 2;
+  text-align: center;
+  animation: idle 0.5s infinite alternate;
+  filter: drop-shadow(0 4px 12px #3a8dde88);
+  cursor: pointer;
+}
+
+#p1 {
+  left: 0; 
+  top: 70px;
+  background: url('player 1.png') no-repeat center/contain;
+}
+
+#p2 {
+  left: 0; 
+  top: 220px;
+  background: url('player 2.png') no-repeat center/contain;
+}
+
+.player:hover {
+  transform: scale(1.10) rotate(-4deg);
+  box-shadow: 0 0 24px 6px #ffd180, 0 6px 24px 0 #3a8dde55;
+  filter: brightness(1.13) drop-shadow(0 0 16px #ffd180cc);
+}
+
+.player::before {
+  content: attr(id);
+  display: block;
+  position: absolute;
+  top: -25px;
+  width: 100%;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 2px 2px 8px #3a8dde, 0 2px 8px #222;
+  letter-spacing: 1px;
+}
+
+@keyframes idle {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+
+.jump {
+  animation: jump 0.3s cubic-bezier(.4,2,.6,1);
+  z-index: 3;
+}
+@keyframes jump {
+  0%   { transform: translateY(0) scale(1); box-shadow: 0 0 0 rgba(0,0,0,0); }
+  50%  { transform: translateY(-25px) scale(1.08); box-shadow: 0 15px 10px #3a8dde55; }
+  100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 rgba(0,0,0,0); }
+}
+
+button, #startGame, #restart, #popupRestart {
+  margin: 10px;
+  padding: 14px 32px;
+  font-size: 20px;
+  background: linear-gradient(90deg, #3a8dde 0%, #ff7043 100%);
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: 0.18s;
+  box-shadow: 0 4px 16px #3a8dde55;
+  font-weight: bold;
+  letter-spacing: 1px;
+  outline: none;
+}
+
+button:hover, #startGame:hover, #restart:hover, #popupRestart:hover {
+  background: linear-gradient(90deg, #c9a885 0%, #c9a885 100%);
+  color: #fff;
+  transform: scale(1.07);
+  box-shadow: 0 0 24px 6px #c9a885, 0 4px 16px #c9a885;
+}
+
+#winner {
+  margin-top: 15px;
+  font-size: 26px;
+  font-weight: bold;
+  color: #ff7043;
+  text-shadow: 2px 2px 8px #fff, 0 2px 8px #222;
+}
+
+.celebrate {
+  animation: celebrate 0.5s infinite alternate;
+}
+@keyframes celebrate {
+  0%   { transform: translateY(0) rotate(0deg); }
+  50%  { transform: translateY(-30px) rotate(-10deg); }
+  100% { transform: translateY(0) rotate(10deg); }
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(35, 37, 58, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+.popup-content {
+  background: #fff;
+  padding: 32px 40px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 8px 32px #c9a885;
+  animation: popIn 0.4s cubic-bezier(.4,2,.6,1);
+}
+@keyframes popIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+#countdown {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 100px;
+  font-weight: bold;
+  color: #ffd180;
+  text-shadow: 2px 2px 10px #3a8dde, 0 2px 8px #222;
+  display: none;
+  z-index: 1000;
+  animation: popIn 0.4s cubic-bezier(.4,2,.6,1);
+}
+
+#leaderboard {
+  margin-top: 20px;
+  background: #23243a;
+  border: 2px solid #3a8dde;
+  border-radius: 14px;
+  padding: 18px 30px;
+  display: inline-block;
+  box-shadow: 0 4px 16px #3a8dde33;
+}
+#leaderboard h3 {
+  margin: 0 0 10px 0;
+  font-size: 22px;
+  color: #3a8dde;
+  letter-spacing: 1px;
+}
+#leaderboard p {
+  margin: 5px 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+}
+
+#effectsCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.obstacle {
+  position: absolute;
+  left: 10%;
+  top: -60px;
+  width: 60px;
+  height: 60px;
+  background: url('ayam.png') no-repeat center/contain;
+  z-index: 5;
+  animation: obstacleMoveY 4s linear forwards;
+}
+
+@keyframes obstacleMoveY {
+  0% { top: -60px; }
+  100% { top: 180px; }
+}
+
+.obstacle.down {
+  animation: obstacleMoveYDown var(--speed, 7s) linear forwards;
+}
+@keyframes obstacleMoveYDown {
+  0% { top: -60px; }
+  100% { top: var(--target, 250px); }
+}
+
+.obstacle.up {
+  animation: obstacleMoveYUp var(--speed, 1s) linear forwards;
+}
+@keyframes obstacleMoveYUp {
+  0% { top: 350px; }
+  100% { top: var(--target, 70px); }
+}
+
+.track-lines {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.track-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #fff 60%, #3a8dde 100%);
+  opacity: 0.5;
+  border-radius: 2px;
+}
+

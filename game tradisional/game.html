@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Balap Karung</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <canvas id="effectsCanvas"></canvas>
+  
+  <h1>🏆 Game Balap Karung 🏆</h1>
+  <p>P1 tekan <b>S</b> untuk maju tekan <b>A</b> untuk mundur<p>P2 tekan <b>L</b> untuk maju tekan <b>K</b> untuk mundur</p>
+  <div id="countdown"></div>
+  <audio autoplay loop>
+  <source src="countdown.wav.wav" type="audio/wav">
+</audio>
+
+  <div class="ground"></div>
+  <button id="startGame">▶ Start Game</button><button id="restart">🔄 Restart</button> <b>
+    <div id="leaderboard">
+    <h3>🏅 Leaderboard</h3>
+    <p>Pemain 1: <span id="scoreP1">0</span></p>
+    <p>Pemain 2: <span id="scoreP2">0</span></p>
+  </div>
+  </b>
+  <div class="track">
+    <div class="track-lines">
+      <div class="track-line" style="top: 70px;"></div>   
+      <div class="track-line" style="top: 220px;"></div>  
+    </div>
+    <div class="finish-line"></div>
+    <div class="player" id="p1"></div>
+    <div class="player" id="p2"></div>
+  </div>  
+  <h2 id="winner"></h2>
+  <div id="winnerPopup" class="popup">
+    <div class="popup-content">
+      <h2 id="popupText"></h2>
+      <button id="popupRestart">🔄 Start Game</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
